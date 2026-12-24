@@ -1,0 +1,203 @@
+{
+  "bundle_version": "2026-12-23",
+  "solver_sha256": "b705b8cfca0305f29b4b20a509637df5b494f5e1abe1ac9a58720f37541b1fa4",
+  "numpy_version": "2.5.5",
+  "flint_version": "0.9.0",
+  "python_version": "3.13.5",
+  "total_cells": 1067,
+  "runtime_seconds": 669.25,
+  "suites": {
+    "suite1_p157_grid": {
+      "total": 162,
+      "squarefree": 162,
+      "skipped_not_squarefree": 0,
+      "lower_bound_pass": 162,
+      "lower_bound_fail": 0,
+      "exact_pass": 162,
+      "exact_miss": 0,
+      "min_cap_minus_gen": 4,
+      "misses": [],
+      "skipped": []
+    },
+    "suite2_p157_ladders": {
+      "total": 108,
+      "squarefree": 108,
+      "skipped_not_squarefree": 0,
+      "lower_bound_pass": 108,
+      "lower_bound_fail": 0,
+      "exact_pass": 108,
+      "exact_miss": 0,
+      "min_cap_minus_gen": 4,
+      "misses": [],
+      "skipped": []
+    },
+    "suite3a_blind_grid": {
+      "total": 486,
+      "squarefree": 486,
+      "skipped_not_squarefree": 0,
+      "lower_bound_pass": 486,
+      "lower_bound_fail": 0,
+      "exact_pass": 483,
+      "exact_miss": 3,
+      "min_cap_minus_gen": 4,
+      "misses": [
+        {
+          "p": 173,
+          "g": 2,
+          "m": 3,
+          "J": 2,
+          "K": 18,
+          "K_lt_p": true,
+          "curve": "generic_1",
+          "shortfall": 1,
+          "pred_shortfall": 0
+        },
+        {
+          "p": 173,
+          "g": 6,
+          "m": 7,
+          "J": 4,
+          "K": 151,
+          "K_lt_p": true,
+          "curve": "generic_1",
+          "shortfall": 1,
+          "pred_shortfall": 0
+        },
+        {
+          "p": 173,
+          "g": 7,
+          "m": 7,
+          "J": 4,
+          "K": 175,
+          "K_lt_p": false,
+          "curve": "control_x^d+x+1",
+          "shortfall": 1,
+          "pred_shortfall": 0
+        }
+      ],
+      "skipped": []
+    },
+    "suite3b_blind_g4m9": {
+      "total": 54,
+      "squarefree": 54,
+      "skipped_not_squarefree": 0,
+      "lower_bound_pass": 54,
+      "lower_bound_fail": 0,
+      "exact_pass": 54,
+      "exact_miss": 0,
+      "min_cap_minus_gen": 4,
+      "misses": [],
+      "skipped": []
+    },
+    "suite4_blind_generalized": {
+      "total": 105,
+      "squarefree": 105,
+      "skipped_not_squarefree": 0,
+      "lower_bound_pass": 105,
+      "lower_bound_fail": 0,
+      "exact_pass": 105,
+      "exact_miss": 0,
+      "min_cap_minus_gen": 4,
+      "misses": [],
+      "skipped": []
+    },
+    "suite5a_blind_even_m": {
+      "total": 24,
+      "squarefree": 24,
+      "skipped_not_squarefree": 0,
+      "lower_bound_pass": 24,
+      "lower_bound_fail": 0,
+      "exact_pass": 24,
+      "exact_miss": 0,
+      "min_cap_minus_gen": 24,
+      "misses": [],
+      "skipped": []
+    },
+    "suite5b_small_prime_boundary": {
+      "total": 128,
+      "squarefree": 124,
+      "skipped_not_squarefree": 4,
+      "lower_bound_pass": 124,
+      "lower_bound_fail": 0,
+      "exact_pass": 120,
+      "exact_miss": 4,
+      "min_cap_minus_gen": 4,
+      "misses": [
+        {
+          "p": 13,
+          "g": 6,
+          "m": 3,
+          "J": 2,
+          "K": 29,
+          "K_lt_p": false,
+          "curve": "control_x^d+x+1",
+          "shortfall": 12,
+          "pred_shortfall": 0
+        },
+        {
+          "p": 13,
+          "g": 6,
+          "m": 3,
+          "J": 3,
+          "K": 24,
+          "K_lt_p": false,
+          "curve": "control_x^d+x+1",
+          "shortfall": 2,
+          "pred_shortfall": 0
+        },
+        {
+          "p": 13,
+          "g": 6,
+          "m": 5,
+          "J": 3,
+          "K": 78,
+          "K_lt_p": false,
+          "curve": "control_x^d+x+1",
+          "shortfall": 48,
+          "pred_shortfall": 0
+        },
+        {
+          "p": 13,
+          "g": 6,
+          "m": 5,
+          "J": 4,
+          "K": 46,
+          "K_lt_p": false,
+          "curve": "control_x^d+x+1",
+          "shortfall": 14,
+          "pred_shortfall": 0
+        }
+      ],
+      "skipped": [
+        {
+          "p": 13,
+          "g": 6,
+          "m": 3,
+          "J": 2,
+          "curve": "mu_x^d+1"
+        },
+        {
+          "p": 13,
+          "g": 6,
+          "m": 3,
+          "J": 3,
+          "curve": "mu_x^d+1"
+        },
+        {
+          "p": 13,
+          "g": 6,
+          "m": 5,
+          "J": 3,
+          "curve": "mu_x^d+1"
+        },
+        {
+          "p": 13,
+          "g": 6,
+          "m": 5,
+          "J": 4,
+          "curve": "mu_x^d+1"
+        }
+      ]
+    }
+  }
+}

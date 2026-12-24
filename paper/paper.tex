@@ -1,0 +1,701 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\shortfall}{shortfall}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\gen}{\operatorname{gen}}
+\newcommand{\capc}{\operatorname{cap}}
+\newcommand{\Duniv}{D_{\mathrm{univ}}}
+\newcommand{\ZPad}{\mathcal{Z}^{\mathrm{Pad\acute{e}}}_{g,m,J}}
+\title[Exact rank of Stepanov's matrix for hyperelliptic curves]{Exact rank questions for Stepanov's auxiliary-polynomial matrix\\ for hyperelliptic curves:\\ universal Weierstrass redundancies, local-flatness shortfall ladders,\\ and a multi-prime verification, with protocol fixed in advance, in genus $2$--$7$}
+\author{David Hudson}
+\address{Independent researcher, Yoakum, Texas}
+\email{Davidhudson.weg@gmail.com}
+\date{December 23, 2026}
+\subjclass[2020]{Primary 11G20; Secondary 11T06, 14G15, 11Y16}
+\keywords{Stepanov's method, hyperelliptic curves over finite fields, exact rank, Weierstrass points, Pad\'e approximation, blind-prime computation, protocol fixed in advance}
+
+\begin{document}
+\makeatletter\sbox\@tempboxa{$x^{x^{x}}$}\makeatother
+
+\begin{abstract}
+Stepanov's elementary method (1969, 1970), streamlined by Bombieri (1973) and Schmidt (1976) with hyperderivatives and Riemann--Roch spaces, bounds the number of points of a curve over a finite field by exhibiting a nonzero auxiliary polynomial. For that purpose only an upper bound on the rank of the associated linear system is needed. We study the exact rank of this system for hyperelliptic curves $y^2=f(x)$ of genus $g\ge1$ over $\Fp$, $p$ odd.
+
+Let $M$ be the Stepanov condition matrix with parameters $1\le J<m<p$ and $K\ge1$. We prove that the $2g+2$ Weierstrass points impose $\Duniv(g,m)=(2g+2)\sum_{k<m}\lfloor k/2\rfloor$ independent row relations, so that $\rank M\le \gen(g,m,J,K)$, a Weierstrass-corrected generic baseline. We prove a local vanishing-order theorem: a non-branch point $x_0$ with $r=\ord_{x_0}(f-f(x_0))$ forces $\max(0,m-J)\max(0,r-J)$ further independent row relations, which produces the shortfall ladder $16,9,4,1,0$ for $y^2=x^9+a$, $m=9$, $J=5,\dots,9$. A generalization, the local Pad\'e-flatness theorem, produces a $K$-independent extra relation whenever $(f(x_0+u)/f(x_0))^{(p-1)/2}$ admits an $(\alpha,\alpha)$ Pad\'e approximant with $\alpha=m-1-J$. This explains all three misses at the blind prime $p=173$ and refutes the universal pointwise form of the exact-rank conjecture for $2J-m=1$, $m\ge5$. Exact equality $\rank M=\min(2JK,\gen)$ is proved unconditionally for $J=1$. For $J\ge2$ we formulate a Zariski-generic conjecture and identify the obstruction as a functional diagonal-Wronskian problem.
+
+An exact computation, with its protocol fixed in advance, on $1{,}067$ cells over $8$ primes, including the untouched blind primes $163,173,191$, confirms the proved lower bound in $1{,}063/1{,}063$ squarefree cells. All computations are exact finite-field algebra.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction and literature context}\label{sec:intro}
+
+\subsection{Stepanov's method}
+Let $p$ be an odd prime, $c=(p-1)/2$, and $C:y^2=f(x)$ a hyperelliptic curve over $\Fp$ with $f$ monic and squarefree of degree $d=2g+1$. Stepanov \cite{Stepanov1969,Stepanov1970} introduced auxiliary polynomials of the form
+\begin{equation}\label{eq:aux}
+  A(x)=\sum_{j=0}^{J-1}\bigl(r_j(x)+s_j(x)f(x)^{c}\bigr)x^{jp},
+  \qquad \deg r_j,\ \deg s_j<K,
+\end{equation}
+and forced $A$ to vanish to order $m$ on the set $Q_+=\{x\in\Fp: f(x)\ne0,\ f(x)^{c}=1\}$. Since $D(x^{jp})=0$ in characteristic $p$ for the ordinary derivative $D=\frac{d}{dx}$ (with $k<p$), the vanishing conditions are expressed by polynomial condition functions $P_k$, $0\le k<m$, linear in the $2JK$ coefficients of the $r_j$ and $s_j$. A nontrivial $A$ exists as soon as the number of unknowns $2JK$ exceeds the number of independent linear conditions. Stepanov's argument uses the naive count $\sum_{k<m}(J+K-1+kd)$ of rows as an upper bound for the number of independent conditions; the exact rank is not needed.
+
+\subsection{Bombieri, Schmidt, and Riemann--Roch}
+Bombieri \cite{Bombieri1973} and Schmidt \cite{Schmidt1976} recast the argument with hyperderivatives and placed the auxiliary functions inside Riemann--Roch spaces $L(D)$ of $C$, using $\ell(D)=\deg D+1-g$ for $\deg D>2g-2$. The space of functions $\sum_{j<J}(r_j+s_jy)x^{jp}$ lies in $L(N\cdot\infty)$ for $N\approx 2(J-1)p+2K+d$. Again the argument is an existence argument: $\rank\le$ (number of conditions) suffices, and the exact rank of the condition matrix is never computed.
+
+\subsection{What is textbook and what is new}
+\begin{center}\small
+\begin{tabular}{p{0.46\textwidth}p{0.46\textwidth}}
+\toprule
+\textbf{Textbook baseline} & \textbf{Sharper or new in this paper} \\
+\midrule
+Stepanov's auxiliary polynomial \eqref{eq:aux}; hyperelliptic ramification at the $2g+2$ Weierstrass points (the $d$ finite branch points and $\infty$); Riemann--Roch dimensions; hyperderivative formalism \cite{Stepanov1969,Stepanov1970,Bombieri1973,Schmidt1976}. &
+The Weierstrass-corrected generic baseline $\gen(g,m,J,K)=\sum_{k<m}N_k-(2g+2)\sum_{k<m}\lfloor k/2\rfloor$, proved in Proposition~\ref{prop:P2}, with tight boxes $\capc-\gen\ge4$. \\
+\addlinespace
+Elementary differential-operator identities, including the $J$-step diagonal annihilator (Lemma~\ref{lem:L1}). &
+The local vanishing-order theorem (Theorem~\ref{thm:T1}) explaining the ladder and predicting the families $x^d+c_rx^r+a$ and $(x-x_0)^d+a$; its Pad\'e generalization (Theorem~\ref{thm:T1p}). \\
+\addlinespace
+Existence of nontrivial auxiliary polynomials for point counting. &
+Unconditional exact equality for $J=1$ (Theorem~\ref{thm:J1}); a multi-prime audit with protocol fixed in advance separating the universal lower bound, sporadic zero-slack jumps, and bad characteristic $p\mid d$. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Statement of results}
+Throughout, $p$ is odd, $g\ge1$, $f\in\Fp[x]$ is monic and squarefree of degree $d=2g+1$, $1\le J<m<p$, and $K\ge1$.
+\begin{itemize}
+\item \textbf{Proposition~\ref{prop:P2}} (universal Weierstrass redundancies): $M$ has at least $\Duniv(g,m)$ independent row relations, hence $\rank M\le\gen(g,m,J,K)$. The two parts, the finite branch points and the point at $\infty$, are proved in Sections~\ref{sec:G1} and~\ref{sec:G2}.
+\item \textbf{Lemma~\ref{lem:L1}} ($J$-step diagonal annihilator) and \textbf{Theorem~\ref{thm:T1}} (local vanishing-order annihilator) and the combined bound $\shortfall(M)\ge\max(0,m-J)\max(0,r-J)$ under $K\ge r-2J+1$ ($p\nmid d$ is not needed there once $f$ is monic and squarefree; it is used only in Corollary~\ref{cor:lad} to keep $x^d+a$ squarefree).
+\item \textbf{Corollary~\ref{cor:lad}} for $x^d+a$, $x^d+c_rx^r+a$ and $(x-x_0)^d+a$, and a remark on several local points.
+\item \textbf{Theorem~\ref{thm:T1p}} (local Pad\'e-flatness shortfall), which contains Theorem~\ref{thm:T1} as the case $B=1$.
+\item \textbf{Theorem~\ref{thm:J1}}: exact equality for $J=1$, unconditionally.
+\item \textbf{Conjecture~\ref{conj:refined}}: Zariski-generic, Pad\'e-corrected exact equality for $J\ge2$, $m\ge3$.
+\item Section~\ref{sec:verif}: the multi-prime verification.
+\end{itemize}
+
+\subsection{Scope and provenance}\label{sec:prov}
+All computations are exact arithmetic in $\Fp$ (zero floating-point operations). The raw verification scripts and output files from the December 17, 2026 genus $2$--$7$ run are no longer available, and no missing file was replaced by unverified data. The supplementary reproducibility archive regenerates the verification from scratch with the archived matrix-construction code \texttt{stepanov.FROZEN-COPY.py}, a protocol \texttt{PREREG.md} whose SHA-256 checksum was recorded at \texttt{2026-12-23T17:54:15-06:00} (CST), before any verification code was written or run, and the exact runner \texttt{verify\_bundle.py} (see \texttt{PROVENANCE.md} and Appendix~\ref{app:repro}). The later analyses of the $p=173$ misses and of the Pad\'e-flatness locus were carried out after the blind-prime run and are identified as follow-up analyses wherever they appear.
+
+\section{Setup and the exact Stepanov linear system}\label{sec:setup}
+
+Let $p$ be an odd prime, $c=(p-1)/2$, $g\ge1$, and $f\in\Fp[x]$ monic and squarefree of degree $d=2g+1$. Let $1\le J<m<p$ and $K\ge1$. Define polynomials $h_i$ by
+\begin{equation}\label{eq:h}
+  h_0=1,\qquad h_{i+1}=(c-i)f'h_i+f h_i',
+\end{equation}
+so that $D^i(f^c)=h_if^{c-i}$. The unknowns are the coefficients of polynomials $r_j,s_j$ with $\deg r_j,\deg s_j<K$, $0\le j<J$. For $0\le k<m$ the \emph{condition polynomial} is
+\begin{equation}\label{eq:Pk}
+  P_k(x)=\sum_{j=0}^{J-1}x^j\Bigl[f^kD^kr_j+\sum_{i=0}^{k}\binom{k}{i}f^{k-i}h_i\,D^{k-i}s_j\Bigr]\in\Fp[x].
+\end{equation}
+The \emph{Stepanov condition matrix} $M$ has $\capc=2JK$ columns and, in block $k$, one row for each coefficient of $P_k$.
+
+\begin{lemma}[Degree bound]\label{lem:deg}
+$\deg h_i\le i(d-1)$, hence $\deg P_k\le J+K-2+k(d-1)$.
+\end{lemma}
+\begin{proof}
+By induction from \eqref{eq:h}: $\deg\bigl((c-i)f'h_i\bigr)\le d-1+i(d-1)$ and $\deg(fh_i')\le d+i(d-1)-1$. In \eqref{eq:Pk}, $\deg(f^kD^kr_j)\le kd+K-1-k$ and $\deg(f^{k-i}h_iD^{k-i}s_j)\le (k-i)d+i(d-1)+K-1-(k-i)=k(d-1)+K-1$.
+\end{proof}
+
+The inequality in Lemma~\ref{lem:deg} can be strict even when $p\nmid d$. For $p=11$, $f=x^3+1$ one has $c=5$ and $cd\equiv4\pmod{11}$, and $h_5=5x^4+6x$ has degree $4<10=5\cdot2$.
+
+Thus the top $k$ of the $J+K-1+kd$ rows allocated to block $k$ in the implementation are identically zero, and block $k$ has
+\begin{equation}\label{eq:Nk}
+  N_k=J+K-1+k(d-1)
+\end{equation}
+possibly nonzero rows. We write
+\begin{align}
+  \gen(g,m,J,K)&=m(J+K)+(g-1)\frac{m(m-1)}{2}+g\Bigl\lfloor\frac m2\Bigr\rfloor-\Bigl\lfloor\frac{m+1}2\Bigr\rfloor, \label{eq:gen}\\
+  \shortfall(M)&:=\gen(g,m,J,K)-\rank_{\Fp}M, \qquad \operatorname{slack}:=2J-m. \nonumber
+\end{align}
+The implementation enforces $\capc-\gen\ge4$ in every cell. We use the recurrences, derived from Leibniz' rule and $D(f^c)=cf'f^{c-1}$,
+\begin{align}
+  R_n(r)&:=f^nD^nr, & R_{n+1}&=f\,DR_n-nf'R_n, & R_0&=r, \label{eq:Rrec}\\
+  Q_n(s)&:=\sum_{i=0}^{n}\binom{n}{i}f^{n-i}h_iD^{n-i}s, & Q_{n+1}&=f\,DQ_n+(c-n)f'Q_n, & Q_0&=s, \label{eq:Qrec}
+\end{align}
+so that $P_n=\sum_{j<J}x^j\bigl(R_n(r_j)+Q_n(s_j)\bigr)$. We also write $\lambda_n=\prod_{j=0}^{n-1}(c-j)$.
+
+\section{Universal Weierstrass redundancies: Proposition 2}\label{sec:P2}
+
+\subsection{Statement}
+
+\begin{proposition}\label{prop:P2}
+Let $p$ be odd, $g\ge1$, $f\in\Fp[x]$ monic and squarefree of degree $d=2g+1$, $1\le J<m<p$ and $K\ge1$. Then the rows of $M$ satisfy at least
+\begin{equation}\label{eq:Duniv}
+  \Duniv(g,m)=(2g+2)\sum_{k=0}^{m-1}\Bigl\lfloor\frac k2\Bigr\rfloor=(g+1)\Bigl(\frac{m(m-1)}2-\Bigl\lfloor\frac m2\Bigr\rfloor\Bigr)
+\end{equation}
+linearly independent relations, namely $\lfloor k/2\rfloor$ per Weierstrass point on rung $k$. Consequently $\rank M\le\sum_{k<m}N_k-\Duniv(g,m)=\gen(g,m,J,K)$.
+\end{proposition}
+
+The hypothesis $m<p$ alone suffices; no condition $p\ge2m-1$ is needed. The condition $p\nmid d$ is not used here, nor in the combined bound (Theorem~\ref{thm:combined}), once $f$ is monic and squarefree; it is used only in Corollary~\ref{cor:lad}(1) to guarantee that $x^d+a$ is squarefree.
+
+\subsection{The arithmetic identity}\label{sec:arith}
+Since $d-1=2g$,
+\[
+  \sum_{k<m}N_k=m(J+K-1)+(d-1)\frac{m(m-1)}2=m(J+K-1)+gm(m-1).
+\]
+Also $\sum_{k<m}\lfloor k/2\rfloor=\lfloor m/2\rfloor\lfloor(m-1)/2\rfloor$, so $\Duniv(g,m)=(g+1)\bigl(m(m-1)/2-\lfloor m/2\rfloor\bigr)$. Hence
+\[
+  \sum_{k<m}N_k-\Duniv(g,m)=m(J+K)-m+\frac{g-1}{2}m(m-1)+(g+1)\Bigl\lfloor\frac m2\Bigr\rfloor.
+\]
+Subtracting \eqref{eq:gen} leaves $-m+\lfloor m/2\rfloor+\lfloor(m+1)/2\rfloor=0$. So it remains to produce $\Duniv(g,m)$ independent relations.
+
+\subsection{Finite branch points: preliminaries}\label{sec:finiteprelim}
+Fix a rung $k\ge2$ and put $t=\lfloor k/2\rfloor\ge1$.
+\begin{enumerate}
+\item \emph{The $r$-side vanishes.} $R_n(r)=f^nD^nr\equiv0\pmod{f^t}$ for every $n\ge t$. Since $k-t=\lceil k/2\rceil\ge t$, this holds for $n=k$ and for every $n\in[k-t,k-1]$.
+\item \emph{Jet reduction on the $s$-side.} $Q_n(s)=\sum_{u=0}^{n}\binom{n}{u}h_{n-u}f^uD^us$, so for $n\ge t-1$,
+\[
+  Q_n(s)\equiv\sum_{u=0}^{t-1}\binom{n}{u}h_{n-u}f^uD^us\pmod{f^t}.
+\]
+\item \emph{Jet independence.} If $\sum_{u<t}\lambda_uD^us\equiv0\pmod{f^t}$ for all polynomials $s$, then $\lambda_u\equiv0\pmod{f^t}$ for all $u$, provided $t<p$ (test $s=1,x,x^2/2!,\dots$; this needs $u!\ne0$). Hence a relation among the $Q_n$ valid for all $s$ is equivalent to the same relation among the coefficient sequences $C_{n,u}=\binom{n}{u}h_{n-u}f^u$.
+\item \emph{Transfer to $P_n$.} If $Q_k(s)\equiv\sum_{i=1}^{t}B_iQ_{k-i}(s)\pmod{f^t}$ for all $s$, with multipliers $B_i\in\Fp[x]$ independent of $s$, then by (1) and linearity $P_k\equiv\sum_{i=1}^{t}B_iP_{k-i}\pmod{f^t}$. The $dt=d\lfloor k/2\rfloor$ remainder coefficients give $d\lfloor k/2\rfloor$ row relations on rung $k$. They are independent on that rung because the coefficient of $P_k$ in each is nonzero: the remainder coordinates are independent functionals once $N_k\ge dt$, which holds for $d\ge3$.
+\end{enumerate}
+So the finite-branch claim reduces to the existence of the multipliers $B_i$ in $\Fp[x]/(f^t)$.
+
+\subsection{The case \texorpdfstring{$t=1$}{t=1} (rungs \texorpdfstring{$k=2,3$}{k=2,3})}\label{sec:t1}
+Modulo $f$, $Q_{n+1}\equiv(c-n)f'Q_n$, hence $Q_n\equiv\lambda_n(f')^ns\pmod f$, and $R_n\equiv0\pmod f$ for $n\ge1$. For $k\in\{2,3\}$,
+\[
+  P_k\equiv\frac{\lambda_k}{\lambda_{k-1}}f'\,P_{k-1}\pmod f,
+\]
+provided $\lambda_{k-1}\ne0$. Now $\lambda_n=0$ if and only if $(p-1)/2\le n-1$. For $k\in\{2,3\}$ we have $k-1\le2$, and $k<m<p$ gives $p\ge5$, so $\lambda_{k-1}\ne0$. Also $f'$ is a unit modulo $f$ since $f$ is squarefree. This gives $d\cdot1=d\lfloor k/2\rfloor$ relations.
+
+\subsection{Finite branch points for \texorpdfstring{$t\ge2$}{t >= 2}}\label{sec:G1}
+
+\begin{proposition}\label{prop:G1}
+Under the hypotheses of Proposition~\ref{prop:P2}, for every rung $k$ with $2\le k<m$ and $t=\lfloor k/2\rfloor\ge2$, there exist $B_1,\dots,B_t\in\Fp[x]$ such that $Q_k(s)\equiv\sum_{i=1}^{t}B_iQ_{k-i}(s)\pmod{f^t}$ for all $s$. Hence rung $k$ carries $d\lfloor k/2\rfloor$ independent finite-branch relations.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: mixed moduli reduce to one modulus $f^t$.}
+By Section~\ref{sec:finiteprelim}(2)--(3), multipliers $B_i$ exist if and only if there are $B_i\in\Fp[x]$ with
+\begin{equation}\label{eq:mixed}
+  \sum_{i=1}^{t}B_i\binom{k-i}{u}h_{k-i-u}\equiv\binom{k}{u}h_{k-u}\pmod{f^{t-u}},\qquad u=0,\dots,t-1,
+\end{equation}
+because the original coefficient condition at jet order $u$ is $f^u$ times this congruence, and $\Fp[x]$ is a domain, so $f^uA\equiv0\pmod{f^t}$ if and only if $A\equiv0\pmod{f^{t-u}}$. All indices are valid: $k-i-u\ge k-2t+1\ge1$ and $k-i\ge k-t=\lceil k/2\rceil\ge t-1\ge u$. Suppose the stronger system in which every congruence of \eqref{eq:mixed} is taken \emph{modulo $f^t$} has a solution. Since $f^{t-u}\mid f^t$, any polynomial lift of that solution solves \eqref{eq:mixed}. It is therefore enough to show that the matrix
+\[
+  \widehat M_{u,i}=\binom{k-i}{u}h_{k-i-u},\qquad 0\le u<t,\ 1\le i\le t,
+\]
+is invertible in the ring $R_t=\Fp[x]/(f^t)$.
+
+\emph{Step 2: invertibility lifts from modulo $f$.}
+Since $f$ is squarefree, the Chinese remainder theorem gives $R_t\cong\prod_{\pi}\Fp[x]/(\pi^t)$ over the monic irreducible factors $\pi$ of $f$. In each local factor an element is a unit if and only if it is nonzero modulo $\pi$. Hence $\det\widehat M$ is a unit in $R_t$ if and only if $\det\widehat M\not\equiv0\pmod\pi$ for every $\pi\mid f$, that is, if and only if $\det\widehat M$ is a unit modulo $f$.
+
+\emph{Step 3: reduction modulo $f$.}
+From \eqref{eq:h}, $h_n\equiv\lambda_n(f')^n\pmod f$, so $\widehat M_{u,i}\equiv\binom{k-i}{u}\lambda_{k-i-u}(f')^{k-i-u}\pmod f$. Write $k-i-u=(k-i-t+1)+(t-1-u)$: column $i$ carries the factor $(f')^{k-i-t+1}$ and row $u$ the factor $(f')^{t-1-u}$. Both are units modulo $f$. Therefore $\det\widehat M\not\equiv0\pmod f$ if and only if
+\[
+  \Delta:=\det\Bigl[\binom{k-i}{u}\lambda_{k-i-u}\Bigr]_{0\le u<t,\ 1\le i\le t}\ne0\quad\text{in }\Fp.
+\]
+
+\emph{Step 4: closed form.}
+Let $n_i=k-i$ and divide column $i$ by $\lambda_{n_i-t+1}$. This is legitimate: the indices $n_i-t+1=k-i-t+1$ run from $k-2t+1\in\{1,2\}$ up to $k-t\le\lceil(m-1)/2\rceil$, and if $\lambda_{k-t}=0$, then $(p-1)/2\le k-t-1\le\lfloor(m-2)/2\rfloor\le(m-2)/2$, so $p\le m-1$, contradicting $m<p$. Since $\lambda_{n-u}/\lambda_{n-t+1}=\prod_{j=n-t+1}^{n-u-1}(c-j)=\prod_{b=u+1}^{t-1}(c+b-n)$, the reduced entries are
+\[
+  E_u(n_i)=\binom{n_i}{u}\prod_{b=u+1}^{t-1}(c+b-n_i).
+\]
+Expand $E_u$ in the falling-factorial basis $n^{\underline v}=n(n-1)\cdots(n-v+1)$, $E_u(n)=\sum_vT_{uv}\,n^{\underline v}$. Since $E_u(n)=\frac{n^{\underline u}}{u!}\prod_{b=u+1}^{t-1}(c+b-n)$, the coefficients with $v<u$ vanish, so $T$ is triangular, and $n^{\underline v}=n^{\underline u}(n-u)^{\underline{v-u}}$ gives the diagonal entries
+\[
+  T_{uu}=\frac1{u!}\prod_{b=u+1}^{t-1}(c+b-u)=\frac1{u!}\prod_{s=1}^{t-1-u}(c+s).
+\]
+Hence $\det T=\bigl(\prod_{u=0}^{t-1}\tfrac1{u!}\bigr)\prod_{s=1}^{t-1}(c+s)^{t-s}$, the exponent of $(c+s)$ counting the rows $u\le t-1-s$. The change of basis from monomials to falling factorials is unitriangular, so $\det[n_i^{\underline v}]_{v,i}=\det[n_i^{\,v}]=\prod_{1\le i<j\le t}(n_j-n_i)$. With $n_j-n_i=i-j$ this equals $(-1)^{\binom t2}\prod_{1\le i<j\le t}(j-i)=(-1)^{\binom t2}\prod_{r=1}^{t-1}r!$. The factorials cancel and
+\begin{equation}\label{eq:Delta}
+\begin{aligned}
+  \det[E_u(n_i)]&=(-1)^{\binom t2}\prod_{s=1}^{t-1}(c+s)^{t-s},\\
+  \Delta&=(-1)^{\binom t2}\Bigl(\prod_{i=1}^{t}\lambda_{k-t-i+1}\Bigr)\prod_{s=1}^{t-1}(c+s)^{t-s}.
+\end{aligned}
+\end{equation}
+(As a check: $t=2$ gives $\Delta=-\lambda_{k-2}\lambda_{k-3}(c+1)$.)
+
+\emph{Step 5: nonvanishing.}
+The factors $\lambda_{k-t-i+1}$ are nonzero by Step 4. For $1\le s\le t-1$, $c+s=(p-1)/2+s$ satisfies $(p+1)/2\le c+s\le(p-1)/2+(m-1)/2-1\le p-5/2<p$, using $t\le\lfloor(m-1)/2\rfloor$ and $m\le p-1$; so $0<c+s<p$ and $c+s\not\equiv0\pmod p$. Also $u!\ne0$ since $t<p$. Hence $\Delta\ne0$, $\widehat M$ is invertible over $R_t$, the $B_i$ exist, and Section~\ref{sec:finiteprelim}(4) gives $d\lfloor k/2\rfloor$ independent relations on rung $k$.
+\end{proof}
+
+\subsection{The point at infinity, and independence}\label{sec:G2}
+
+\begin{proposition}\label{prop:G2}
+Under the hypotheses of Proposition~\ref{prop:P2}, for every rung $k$ with $2\le k<m$ and $t=\lfloor k/2\rfloor\ge1$, rung $k$ carries $t$ row relations coming from the point at $\infty$, and these are linearly independent of the $dt$ finite-branch relations on rung $k$.
+\end{proposition}
+
+\emph{Notation.} Let $z=1/x$, $\tilde f(z)=z^df(1/z)$ (so $\tilde f(0)=1$), $e_n=K-1+n(d-1)$, $D_n=J+K-2+n(d-1)=N_n-1$, and $\theta=z\frac{d}{dz}$. For a polynomial $W$, write $\widetilde W(z)=z^{e}W(1/z)$ with the appropriate bound $e$. The \emph{top $t$ coefficients} of $P_n$ are the coefficients of $x^{D_n-\ell}$, $0\le\ell<t$, that is, the coefficients of $z^\ell$ in $\tilde P_n(z):=z^{D_n}P_n(1/z)$. They lie in block $n$: for $n=k$, $D_k-t+1=J+K-1+k(d-1)-t\ge1+\lceil k/2\rceil>0$, since $t\le k/2$.
+
+\begin{proof}
+\emph{Step 1: closed forms via $x^nD^n=\vartheta(\vartheta-1)\cdots(\vartheta-n+1)$, $\vartheta=xD_x$.}
+The operator identity follows by induction from $x^{n+1}D^{n+1}=(\vartheta-n)\,x^nD^n$. On $z$-expansions, $\vartheta=-zD_z=-\theta$. Also $R_n(r)=f^nD^nr$ and $Q_n(s)=f^{n-c}D^n(sf^c)$, because $D^n(sf^c)=f^{c-n}\sum_i\binom ni f^{n-i}h_iD^{n-i}s$ by Leibniz' rule and $D^i(f^c)=h_if^{c-i}$. Write $r=z^{-(K-1)}\tilde r$ and $sf^c=z^{-(K-1+cd)}\tilde s\,\tilde f^{\,c}$, where the series $\tilde f^{\,c}=(1+O(z))^c$ is well defined modulo $z^t$ since $t<p$, and $f=z^{-d}\tilde f$. Tracking powers of $z$ gives
+\begin{align*}
+  \tilde R_n(z)&=\tilde f^{\,n}\prod_{i=0}^{n-1}(K-1-i-\theta)\,\tilde r,\\
+  \tilde Q_n(z)&=\tilde f^{\,n-c}\prod_{i=0}^{n-1}(K-1+cd-i-\theta)\,(\tilde s\,\tilde f^{\,c}).
+\end{align*}
+
+\emph{Step 2: remove the $n$-dependent unit.}
+Put $\hat P_n=\tilde f^{-n}\tilde P_n$. Since $\tilde f^{-n}=1+O(z)$, multiplication by $\tilde f^{-n}$ acts on the top $t$ coefficients by a unitriangular, hence invertible, matrix depending on $n$ but not on the inputs. For small $J,K,n$ with $D_n<t-1$ we adopt the convention $[z^u]\tilde P_n:=0$ for $u>D_n$ (equivalently, pad $\tilde P_n$ with zero coefficients for negative powers of $x$); every $[z^\ell]\hat P_n$, $\ell<t$, is then still a linear combination of the rows of block $n$, and invertibility on the full top-$t$ block is used only on rung $k$, where $D_k\ge t$ always holds. Thus on rung $k$ the top-$t$ rows of block $k$ and the top-$t$ coefficients of $\hat P_k$ span the same $t$-dimensional space of row functionals. With $P_n=\sum_jx^j(R_n(r_j)+Q_n(s_j))$ we have $\tilde P_n=\sum_{a\ge0}z^a\bigl(\tilde R_{n,J-1-a}+\tilde Q_{n,J-1-a}\bigr)$, where $a=J-1-j$, so
+\begin{align*}
+  \hat P_n&=\sum_{a\ge0}z^a\bigl(U_{n,a}+V_{n,a}\bigr),\\
+  U_{n,a}&=\prod_{i<n}(K-1-i-\theta)\tilde r_{J-1-a},\\
+  V_{n,a}&=\tilde f^{-c}\prod_{i<n}(K-1+cd-i-\theta)(\tilde s_{J-1-a}\tilde f^{\,c}).
+\end{align*}
+
+\emph{Step 3: every depth sequence is a combination of falling-factorial sequences.}
+$\theta$ acts on $z^b$ by $b$, so $\prod_{i<n}(\nu-i-\theta)$ multiplies the coefficient of $z^b$ by $(\nu-b)^{(n)}$, where $a^{(n)}:=a(a-1)\cdots(a-n+1)$. Hence $U_{n,a}=\sum_q\rho_{a,q}(K-1-q)^{(n)}z^q$. For $V$, let $w=\tilde s_{J-1-a}\tilde f^{\,c}$; then $\prod_{i<n}(K-1+cd-i-\theta)w=\sum_bw_b(K-1+cd-b)^{(n)}z^b$, and multiplication by $\tilde f^{-c}$, which is independent of $n$, preserves linear combinations of such sequences. Multiplication by $z^a$ only shifts depth. Therefore, for each $\ell<t$,
+\[
+  [z^\ell]\hat P_n=\sum_{\nu\in\mathcal N}c_{\ell,\nu}\,\nu^{(n)}\qquad\text{for all }n,
+\]
+with coefficients $c_{\ell,\nu}$ independent of $n$ and $\mathcal N\subseteq\{K-1-q:0\le q<t\}\cup\{K-1+cd-q:0\le q<t\}$. Only $a<t$ and $q<t$ enter, because $[z^\ell]\hat P_n$ with $\ell<t$ depends only on input depths $a+q\le\ell<t$.
+
+\emph{Step 4: independence of the sequences.}
+$|\mathcal N|\le2t\le k$, since $k\ge2t$. The values $K-1-q$, $0\le q<t$, are distinct modulo $p$ because $t<p$, and likewise for $K-1+cd-q$; as a set, $\mathcal N$ therefore consists of distinct elements of $\Fp$ (the two families may overlap, which only removes duplicates). The matrix $[\nu^{(n)}]_{0\le n<|\mathcal N|,\,\nu\in\mathcal N}$ equals $S\cdot[\nu^{\,n}]$ with $S$ unitriangular, by the Stirling numbers of the first kind ($\nu^{(n)}=\sum_rs(n,r)\nu^{\,r}$), so its determinant is the Vandermonde product $\prod(\nu-\nu')\ne0$. Thus the sequences $n\mapsto\nu^{(n)}$, $\nu\in\mathcal N$, are linearly independent on $n=0,\dots,|\mathcal N|-1$, hence on $n=0,\dots,k-1$.
+
+\emph{Step 5: conclusion.}
+By Step 4, the values of $[z^\ell]\hat P_n$ for $n=0,\dots,k-1$ determine all $c_{\ell,\nu}$ linearly, and therefore determine $[z^\ell]\hat P_k=\sum_\nu c_{\ell,\nu}\nu^{(k)}$. So each of the top $t$ coefficients of $\hat P_k$ is a fixed linear combination of top-$t$ coefficients of $\hat P_n$, $n<k$. By Step 2 the same holds for the top $t$ coefficients of $P_k$ in terms of earlier blocks. This gives $t=\lfloor k/2\rfloor$ relations on rung $k$, whose block-$k$ parts are the $t$ top-coefficient functionals of $\hat P_k$. Transforming back by the invertible block-$k$ matrix of Step 2, the block-$k$ parts become an invertible linear recombination of the $t$ top-coefficient functionals of $P_k$ and span the same $t$-dimensional space. No condition on $K$ is needed: vanishing falling factorials for small $K$ only remove sequences, and the argument never divides.
+
+\emph{Step 6: independence from the finite-branch relations.}
+Relations on rung $k$ whose block-$k$ parts are linearly independent functionals are themselves linearly independent. By Proposition~\ref{prop:G1} (and Section~\ref{sec:t1} for $t=1$) and Section~\ref{sec:finiteprelim}(4), the finite-branch relations on rung $k$ have block-$k$ parts equal to the $dt$ coordinates of the remainder modulo $f^t$, since the multipliers $B_i$ do not depend on the unknowns. By Step 5 the relations at $\infty$ have block-$k$ parts spanning the same space as the $t$ top-coefficient functionals. Consider
+\[
+  \Phi:\Fp[x]_{<N_k}\longrightarrow\Fp[x]/(f^t)\oplus\Fp^t,\qquad P\longmapsto\bigl(P\bmod f^t,\ \text{top }t\text{ coefficients}\bigr).
+\]
+For $g\ge1$ and $J,K\ge1$, $(d+1)t\le k(d-1)<J+K-1+k(d-1)=N_k$, so $dt<N_k-t$. Given any target remainder $r$ ($\deg r<dt$) and top $t$ coefficients $(a_0,\dots,a_{t-1})$, set $T(x)=\sum_{\ell=0}^{t-1}a_\ell x^{N_k-1-\ell}$ and let $u(x)$ be the remainder of $r-T$ modulo $f^t$, so $\deg u<dt<N_k-t$. Then $P:=T+u\in\Fp[x]_{<N_k}$ has the same top $t$ coefficients as $T$, because $\deg u<N_k-t$, and $P\equiv T+(r-T)=r\pmod{f^t}$. Thus $\Phi$ is surjective, and its $dt+t=(2g+2)t$ block-$k$ coordinate functionals are linearly independent. No threshold on $K$ beyond $K\ge1$ is needed, since $J+K-1\ge1$.
+\end{proof}
+
+\subsection{Count and scope}
+Per rung $k$, Proposition~\ref{prop:G1} (with Section~\ref{sec:t1}) and Proposition~\ref{prop:G2} give $d\lfloor k/2\rfloor+\lfloor k/2\rfloor=(2g+2)\lfloor k/2\rfloor$ independent relations. Summing over $k<m$ gives $\Duniv(g,m)$, and Section~\ref{sec:arith} gives $\rank M\le\gen$. This proves Proposition~\ref{prop:P2} for every odd prime $p$, $g\ge1$, monic squarefree $f$ of degree $d=2g+1$, $1\le J<m<p$, and $K\ge1$.
+
+\subsection{Independence of local non-branch relations from the universal relations}\label{sec:crtindep}
+The universal relations on rung $k$ are the $d\lfloor k/2\rfloor$ conditions ``$P_k\bmod f^{\lfloor k/2\rfloor}$ lies in the span of earlier blocks'' together with the $\lfloor k/2\rfloor$ top-coefficient conditions. The local relations of Theorem~\ref{thm:T1} constrain $P_k\bmod(x-x_0)^{r-J}$. Since $f(x_0)\ne0$, $\gcd\bigl((x-x_0)^{r-J},f^{\lfloor k/2\rfloor}\bigr)=1$. The combined map
+\[
+  \Fp[x]_{<N_k}\longrightarrow\Fp[x]/(x-x_0)^{r-J}\ \oplus\ \Fp[x]/f^{\lfloor k/2\rfloor}\ \oplus\ (\text{top }\lfloor k/2\rfloor\text{ coefficients})
+\]
+is surjective when $(r-J)+d\lfloor k/2\rfloor+\lfloor k/2\rfloor\le N_k$: surjectivity onto the last two summands is Step 6 of Section~\ref{sec:G2}, and the Chinese remainder theorem adjoins the first. Now $(d+1)\lfloor k/2\rfloor\le(g+1)k\le(d-1)k$ for $g\ge1$, and $K\ge r-2J+1$ gives $J+K-1\ge r-J$. Hence the condition holds and the local relations are independent of the universal ones. The bound $(d+1)\lfloor k/2\rfloor\le k(d-1)$ holds for both parities of $k$; for $g=1$ and $k$ even it is an equality.
+
+\section{The local-flatness annihilator and the shortfall ladder}\label{sec:local}
+
+\subsection{Lemma 1: the \texorpdfstring{$J$}{J}-step diagonal annihilator}
+
+\begin{lemma}\label{lem:L1}
+Let $u_0,\dots,u_{J-1}\in\Fp[[x-x_0]]$ and $U_k(x):=\sum_{j=0}^{J-1}x^jD^ku_j(x)$. Then for every $k\ge J$,
+\[
+  \sum_{v=0}^{J}(-1)^v\binom Jv D^{J-v}U_{k-J+v}(x)\equiv0\quad\text{in }\Fp[[x-x_0]].
+\]
+\end{lemma}
+
+\begin{proof}
+Let $y$ be an independent variable and $F(x,y):=\sum_{j<J}y^ju_j(x)$. Then $U_t(x)=\bigl(\partial_x^tF(x,y)\bigr)\big|_{y=x}$, and total differentiation along the diagonal gives $D\bigl(G(x,x)\bigr)=\bigl((\partial_x+\partial_y)G(x,y)\bigr)\big|_{y=x}$. Since $\partial_x$ and $\partial_y$ commute,
+\begin{align*}
+  \sum_{v=0}^{J}(-1)^v\binom Jv D^{J-v}U_{k-J+v}(x)&=\Bigl(\bigl((\partial_x+\partial_y)-\partial_x\bigr)^J\partial_x^{k-J}F(x,y)\Bigr)\Big|_{y=x}\\
+  &=\bigl(\partial_y^J\partial_x^{k-J}F\bigr)\Big|_{y=x}=0,
+\end{align*}
+because $\deg_yF\le J-1$.
+\end{proof}
+
+\subsection{Theorem 1: the local vanishing-order annihilator}
+
+\begin{theorem}\label{thm:T1}
+Let $x_0\in\Fp$ be a non-branch point, $a:=f(x_0)\ne0$, and $r:=\ord_{x=x_0}\bigl(f(x)-f(x_0)\bigr)\ge1$. For $0\le k<m$ put
+\[
+  \tilde Q_k(x):=\Bigl(\frac{f(x)}{a}\Bigr)^{c}f(x)^{-k}P_k(x)\in\Fp[[x-x_0]],
+\]
+where $(f/a)^c=\bigl(1+a^{-1}(f-a)\bigr)^c\in1+(x-x_0)^r\Fp[[x-x_0]]$ is a unit. Then for $J\le k<m$,
+\[
+  \mathcal L_k(\tilde Q)(x):=\sum_{v=0}^{J}(-1)^v\binom Jv D^{J-v}\tilde Q_{k-J+v}(x)\equiv0\pmod{(x-x_0)^{r-J}}.
+\]
+If $m>J$ and $r>J$, the coefficients of $(x-x_0)^e$ for $k=J,\dots,m-1$ and $e=0,\dots,r-J-1$ give exactly $(m-J)(r-J)$ row relations on $M$ that are strictly lower-triangular in lexicographic order $(k,e)$, hence linearly independent.
+\end{theorem}
+
+\begin{proof}
+From $D^i(f^c)=h_if^{c-i}$ and Leibniz' rule, $f^{-k}P_k=\sum_{j<J}x^j\bigl[D^kr_j+f^{-c}D^k(s_jf^c)\bigr]$. Multiplying by $(f/a)^c$,
+\[
+  \tilde Q_k=\sum_{j<J}x^j\Bigl[\Bigl(\frac fa\Bigr)^{c}D^kr_j+D^k\Bigl(s_j\Bigl(\frac fa\Bigr)^{c}\Bigr)\Bigr].
+\]
+Set $u_j:=r_j+s_j(f/a)^c$ and $U_k:=\sum_{j<J}x^jD^ku_j$. Then
+\[
+  \tilde Q_k-U_k=\Bigl[\Bigl(\frac fa\Bigr)^{c}-1\Bigr]\sum_{j<J}x^jD^kr_j\equiv0\pmod{(x-x_0)^r},
+\]
+so $\tilde Q_k\equiv U_k\pmod{(x-x_0)^r}$ for all $k\ge0$. Apply $\mathcal L_k$ for $k\ge J$. By Lemma~\ref{lem:L1}, $\mathcal L_k(U)=0$, and each $D^{J-v}$ lowers the $(x-x_0)$-adic valuation by at most $J-v\le J$, so $\mathcal L_k(\tilde Q)=\mathcal L_k(\tilde Q-U)\equiv0\pmod{(x-x_0)^{r-J}}$.
+
+The term $v=J$ of $\mathcal L_k(\tilde Q)$ is $(-1)^J\tilde Q_k$, and the terms $v<J$ involve only blocks $k-J,\dots,k-1$. Since $\tilde Q_k=a^{-k}(1+O(x-x_0))P_k$ with $a^{-k}\ne0$, the coefficient $[(x-x_0)^e]\mathcal L_k(\tilde Q)$ equals $(-1)^Ja^{-k}[(x-x_0)^e]P_k$ plus a combination of coefficients strictly earlier in lexicographic order $(k,e)$. Hence the $(m-J)(r-J)$ relations are strictly triangular and independent.
+\end{proof}
+
+\begin{theorem}[Combined lower bound]\label{thm:combined}
+Assume in addition $K\ge r-2J+1$. (The condition $p\nmid d$ is not needed, since $f$ is already assumed monic and squarefree.) Then the $(m-J)(r-J)$ local relations of Theorem~\ref{thm:T1} are independent of the $\Duniv(g,m)$ universal relations of Proposition~\ref{prop:P2}, and
+\begin{align*}
+  \rank_{\Fp}M&\le\gen(g,m,J,K)-\max(0,m-J)\max(0,r-J),\\
+  \shortfall(M)&\ge\max(0,m-J)\max(0,r-J).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Combine Theorem~\ref{thm:T1} with Section~\ref{sec:crtindep}. If $m\le J$ or $r\le J$ the local contribution is zero.
+\end{proof}
+
+\subsection{Corollary and a remark on several points}
+
+\begin{corollary}\label{cor:lad}
+Under the hypotheses of Theorem~\ref{thm:combined}:
+\begin{enumerate}
+\item For $f=x^d+a$, $a\ne0$, $p\nmid d$, the point $x_0=0$ has $r=d$, giving $\max(0,m-J)\max(0,d-J)$ local relations. At $g=4$, $d=9$, $m=9$ and $J=5,6,7,8,9$ this is $(9-J)^2=16,9,4,1,0$, with exactly $9-J$ dependent rows on each rung $k=J,\dots,8$ and none on rungs $k<J$. The case $J=9=m$ lies outside the standing hypothesis $J<m$; it is trivial, since $\max(0,m-J)=0$ and Proposition~\ref{prop:P2} still applies, giving shortfall $0$.
+\item For $f=x^d+c_rx^r+a$ with $1\le r<d$, $a,c_r\ne0$, squarefree, $x_0=0$ has vanishing order $r$, giving $\max(0,m-J)\max(0,r-J)$.
+\item For $f=(x-x_0)^d+a$ the same ladder holds with $x-x_0$ in place of $x$.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Several local points]\label{rem:crt}
+By the Chinese remainder theorem, local relations at distinct non-branch points $x_0$ with $r(x_0)>J$ add, since the moduli $(x-x_0)^{r(x_0)-J}$ are pairwise coprime and coprime to $f^{\lfloor k/2\rfloor}$. For $f=x^d+c_rx^r+a$ with $p\nmid d,r$, we have $f'(x)=x^{r-1}(dx^{d-r}+rc_r)$, whose nonzero roots are simple, so $x_0=0$ is the unique point with $r>2$.
+\end{remark}
+
+\subsection{Theorem 1\texorpdfstring{$'$}{'}: the local Pad\'e-flatness shortfall}\label{sec:T1p}
+
+Let $p$ be odd, $g\ge1$, $f$ monic squarefree of degree $d=2g+1$, $1\le J<m<p$, and $\alpha:=m-1-J\ge0$. Let $x_0\in\overline{\Fp}$ be a non-branch point, $u=x-x_0$, and
+\[
+  g(u):=\Bigl(\frac{f(x_0+u)}{f(x_0)}\Bigr)^{c}=\sum_{n\ge0}g_nu^n\in\overline{\Fp}[[u]],
+\]
+with $g_0=1$ and $g_n=h_n(x_0)/(n!\,f(x_0)^n)$ for $n<p$. Define the $J\times(\alpha+1)$ Toeplitz matrix
+\[
+  H_{m,J}(x_0)=\bigl(g_{\alpha+1+i-j}\bigr)_{0\le i<J,\ 0\le j\le\alpha}.
+\]
+
+\begin{theorem}[Local Pad\'e-flatness shortfall]\label{thm:T1p}\strut\\
+Suppose there exist $A(u),B(u)\in\overline{\Fp}[u]$ of degree $\le\alpha$ with $B(0)\ne0$ such that
+\[
+  A(u)\,g(u)-B(u)\equiv0\pmod{u^m}.
+\]
+Equivalently, $H_{m,J}(x_0)$ has a right kernel vector $(a_0,\dots,a_\alpha)^{T}$ with $a_0\ne0$; clearing denominators by $f(x_0)^n$ replaces $g_n$ by $h_n(x)/n!$. Since the entries $g_n=h_n(x_0)/(n!\,f(x_0)^n)$ of $H_{m,J}(x_0)$ lie in $\Fp(x_0)$, Gaussian elimination over $\Fp(x_0)$ shows that whenever such $A,B$ exist they may be chosen in $\Fp(x_0)[u]$. If instead every kernel vector has $a_0=0$, write $A=u^v\tilde A$, $B=u^v\tilde B$ with $\tilde B(0)\ne0$; dividing by $u^v$ reduces to the same statement at order $m'=m-v$. Then
+\begin{equation}\label{eq:Lambda}
+  \Lambda_{x_0,B}(P):=\left.\sum_{k=0}^{m-1}(-1)^k\binom{m-1}{k}D^{m-1-k}\!\left(\frac{B(x-x_0)}{f(x)^k}P_k(x)\right)\right|_{x=x_0}
+\end{equation}
+vanishes on every column of $M$, for every $K\ge1$, and its coefficient on $P_{m-1}(x_0)$ is $(-1)^{m-1}B(0)f(x_0)^{-(m-1)}\ne0$.
+
+Moreover, let $m_{x_0}\in\Fp[x]$ be the minimal polynomial of $x_0$ and $\delta=[\Fp(x_0):\Fp]$, and assume $\delta\le J+K-1$ (automatic for $\delta=1$). Then the $\delta$ Galois conjugates of $\Lambda_{x_0,B}$ over $\Fp$ are linearly independent of all $\Duniv(g,m)$ universal relations of Proposition~\ref{prop:P2}, so
+\[
+  \rank M\le\gen(g,m,J,K)-\delta,
+\]
+and $\rank M<\min(2JK,\gen)$ whenever $2JK\ge\gen$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Leibniz diagonal identity.} For $N\ge0$ and $U,V\in\overline{\Fp}[[u]]$,
+\[
+  \sum_{k=0}^{N}(-1)^k\binom Nk D^{N-k}\bigl(U\cdot D^kV\bigr)=(D^NU)\cdot V.
+\]
+Indeed, $D^{N-k}(U\cdot D^kV)=\sum_{i=0}^{N-k}\binom{N-k}{i}(D^iU)(D^{N-i}V)$, and the coefficient of $(D^iU)(D^{N-i}V)$ is $\binom Ni\sum_{k=0}^{N-i}(-1)^k\binom{N-i}{k}=\delta_{i,N}$.
+
+\emph{Step 2: shift to $u=x-x_0$.} Since $\{1,u,\dots,u^{J-1}\}$ spans the same space as $\{1,x,\dots,x^{J-1}\}$, we may write the unknowns as $\tilde r_j(u)$, $\tilde s_j(u)$ in the basis $u^j$, and
+\[
+  \widetilde P_k(u):=\frac{P_k(x_0+u)}{f(x_0+u)^k}=\sum_{j=0}^{J-1}u^jD^k\tilde r_j(u)+g(u)^{-1}\sum_{j=0}^{J-1}u^jD^k\bigl(\tilde s_j(u)g(u)\bigr).
+\]
+Since $f(x_0)\ne0$, $f$ is a unit in $\overline{\Fp}[[u]]$. Applying the chain rule to \eqref{eq:Lambda} (the derivative $D$ is translation invariant) shows that $\Lambda_{x_0,B}$ is the functional
+\[
+  \widetilde P\longmapsto\sum_{k=0}^{m-1}(-1)^k\binom{m-1}{k}D^{m-1-k}\bigl(B(u)\,\widetilde P_k(u)\bigr)\Big|_{u=0}.
+\]
+
+\emph{Step 3: the $r$-side vanishes.} Apply Step 1 with $N=m-1$, $U=B(u)u^j$ and $V=\tilde r_j(u)$. The result is $\bigl(D^{m-1}(B(u)u^j)\bigr)\tilde r_j(u)\big|_{u=0}=0$, because $\deg(Bu^j)\le\alpha+(J-1)=m-2<m-1$.
+
+\emph{Step 4: the $s$-side vanishes.} Apply Step 1 with $N=m-1$, $U=B(u)g(u)^{-1}u^j$ and $V=\tilde s_j(u)g(u)$. The result is $\bigl(D^{m-1}(Bg^{-1}u^j)\bigr)\tilde s_jg\big|_{u=0}$. Since $g(0)=1$, the Pad\'e condition gives $Bg^{-1}\equiv A\pmod{u^m}$, hence $Bg^{-1}u^j\equiv Au^j\pmod{u^m}$, and $\deg(Au^j)\le m-2$, so the $(m-1)$-st derivative at $u=0$ vanishes. Thus $\Lambda_{x_0,B}$ annihilates every column. Its coefficient on $P_{m-1}(x_0)$ comes from the term $k=m-1$, which carries no derivative, and equals $(-1)^{m-1}B(0)f(x_0)^{-(m-1)}$.
+
+\emph{Step 5: independence from the universal relations (Chinese remainder theorem on block $m-1$).} On block $k=m-1$, $\Lambda_{x_0,B}$ evaluates $P_{m-1}(x_0)$ with nonzero coefficient, while the block-$(m-1)$ parts of the universal relations are $P_{m-1}\bmod f^t$ and the top $t$ coefficients of $P_{m-1}$, where $t=\lfloor(m-1)/2\rfloor$. Since $f(x_0)\ne0$, $\gcd(m_{x_0},f^t)=1$. For $g,J,K\ge1$, $(d+1)t\le(m-1)(d-1)$, so $1+(d+1)t\le J+K-1+(m-1)(d-1)=N_{m-1}$ when $\delta=1$, and $\delta+(d+1)t\le N_{m-1}$ whenever $\delta\le J+K-1$. By the Chinese remainder theorem and the construction $P=T+u$ of Step 6 in Section~\ref{sec:G2}, applied with $f^t$ replaced by $m_{x_0}f^t$, the map
+\[
+  \Fp[x]_{<N_{m-1}}\longrightarrow\Fp[x]/(m_{x_0})\oplus\Fp[x]/(f^t)\oplus\Fp^t
+\]
+is surjective. With $A,B\in\Fp(x_0)[u]$, the functional $\Lambda_{x_0,B}$ takes values in $\Fp(x_0)$ on the columns of $M$. Since $\Fp$ is perfect, $m_{x_0}$ is separable, so evaluation at its $\delta$ distinct roots $\sigma(x_0)$ gives the $\delta$ conjugate functionals $P\mapsto\sigma\bigl(\Lambda_{x_0,B}(P)\bigr)$, which correspond to the $\delta$ coordinate functionals of $\Fp[x]/(m_{x_0})\otimes_{\Fp}\overline{\Fp}\cong\overline{\Fp}^{\,\delta}$. They are therefore $\Fp$-linearly independent and, by the surjectivity above, independent of all universal relations, which gives $\rank M\le\gen-\delta$ over $\overline{\Fp}$, hence also over $\Fp$. If $2JK\ge\gen$, then $\min(2JK,\gen)=\gen>\gen-\delta\ge\rank M$.
+\end{proof}
+
+\begin{remark}[Recovery of Theorem~\ref{thm:T1}]\label{rem:recover}
+If $f(x_0+u)=f(x_0)+O(u^r)$ with $r>J$, then $g(u)=1+O(u^r)$, and $A=B=1$ satisfies $Ag-B=O(u^r)$. Applying Theorem~\ref{thm:T1p} at each order $N\in[J,m-1]$ with $B=1$ recovers the $\ell=0$ relation of Theorem~\ref{thm:T1} on each rung $N$, hence all $m-J$ relations when $r-J=1$. When $r-J\ge2$, the full family of $(m-J)(r-J)$ relations is recovered by applying $D^\ell$, $0\le\ell<r-J$, to the Leibniz identity $\mathcal L_N(\widetilde P)=O(u^{r-J})$ before evaluating at $u=0$, exactly as in Theorem~\ref{thm:T1}.
+\end{remark}
+
+\begin{remark}[Codimension: a heuristic count, not a proof]\label{rem:codim}
+Assume $2J-m\ge1$, so $J\ge\alpha+1$. For a generic $J\times(\alpha+1)$ matrix, the locus where the rank drops below $\alpha+1$ has codimension $J-\alpha=2J-m+1$; projecting out the one-dimensional parameter $x_0$ gives the heuristic parameter count
+\[
+  \codim^{\mathrm{heur}}_{\mathcal M_d}\bigl(\ZPad\bigr)=(2J-m+1)-1=2J-m=\operatorname{slack}.
+\]
+This is not a proof: $H_{m,J}(x_0)$ is Toeplitz, not a generic matrix, and the ambient space $\mathcal M_d$ of monic degree-$d$ polynomials has dimension $d=2g+1$, so the count is meaningful only for $1\le2J-m\le d$. The heuristic suggests codimension $1$ at $2J-m=1$ (hit rate of order $1/p$) and codimension at least $3$ at $2J-m\ge3$.
+\end{remark}
+
+\begin{remark}[Characteristic-zero origin]\label{rem:char0}
+$M$ depends on $p$ only through $c=(p-1)/2\equiv-1/2\pmod p$, so $\ZPad$ is the reduction modulo $p$ of a characteristic-zero subvariety of $\mathcal M_d$, independent of $K$. Primes of bad reduction for this locus can exceed $\max(m,d)$; see $p=79$ below.
+\end{remark}
+
+\paragraph{A characteristic-zero example.}
+On the family $f_t(x)=x^3+x+t$ at $g=1$, $m=5$, $J=3$ (so $\alpha=1$), a later follow-up computation swept $t\in\Fp$ for $p\in[13,101]$ and found non-singular hits at eight primes: $(p,t^2\bmod p)=(17,2),(43,35),(53,1),(59,57),(61,52),(67,9),(71,40),(79,0)$, with shortfall $2$ at $p=79$, $t=0$ and shortfall $1$ at the other roots, persisting for $K=14,\dots,20$. Chinese-remainder combination and rational reconstruction give
+\[
+  t^2=\frac{6241}{2160}=\frac{79^2}{2^4\cdot3^3\cdot5},\qquad 27t^2+4=\frac{3^{11}}{2160},\qquad j(E)=\frac{2^{12}\cdot5}{3^5}=\frac{20480}{243},
+\]
+so the locus is $2160\,t^2-79^2=0$. Exact interpolation of the determinant of an $84\times84$ reduced square matrix over $\mathbb F_{251}[t]$ gave a degree-$100$ polynomial $c\,t^{66}(27t^2+4)^{16}(2160\,t^2-79^2)$. At $p=43$, $t=11$, the extra left-kernel vector satisfies the order-$5$ recurrence $(X-7)^5$, and at $x_0=7$ the coefficients $g_1,g_2,g_3,g_4$ of $g$ form a geometric progression with ratio $1/2\pmod{43}$, so $(1-\tfrac12u)g(u)\equiv1+\tfrac{51}{2}u\equiv1+4u\pmod{u^5}$, a Pad\'e approximant as in Theorem~\ref{thm:T1p}. At $p=79$, $2160\,t^2-79^2\equiv2160\,t^2$, which collapses the two roots to $t=0$.
+
+\section{Exact equality: Conjecture 1, the case \texorpdfstring{$J=1$}{J=1}, and the diagonal-Wronskian problem}\label{sec:conj}
+
+The exact-equality prediction, fixed in advance, was $\shortfall(M)=\max(0,m-J)\max(0,r-J)$, with $r$ the vanishing order recorded for the curve, together with $\shortfall=0$ for generic and control curves. We call the universal pointwise form of this prediction \emph{Conjecture 1}.
+
+\subsection{The universal pointwise statement fails}
+\begin{proposition}\label{prop:disproof}
+The statement ``$\rank M=\min\bigl(2JK,\gen-\max(0,m-J)\max(0,r-J)\bigr)$ for every smooth curve with $r\le2$ everywhere, at every prime $p>m$ with $p\nmid d$'' is false for $2J-m=1$ and $m\ge5$.
+\end{proposition}
+\begin{proof}[Verification]
+Theorem~\ref{thm:T1p} supplies explicit counterexamples. On $y^2=x^3+x+t$ at $g=1$, $m=5$, $J=3$, the curve with $j=20480/243$ has $r\le2$ at every non-branch point yet positive shortfall, for instance at $p=43$, $t=11$. In the blind-prime data, Cells 559 and 587 at $p=173$ (Section~\ref{sec:misses}) have $\gcd(f',f'')=1$, hence $r\le2$ everywhere, but shortfall $1$, and each lies on the Pad\'e-flatness locus with $\alpha=2$. This refutes the universal statement; it does not claim that $\ZPad$ has an $\Fp$-rational point for every individual prime $p$.
+\end{proof}
+
+\subsection{Unconditional exact equality for \texorpdfstring{$J=1$}{J=1}}
+
+\begin{theorem}\label{thm:J1}
+Let $p$ be odd, $g\ge1$, $J=1$, $m,K\ge1$, and let $f\in\Fp[x]$ be any polynomial with $f'\not\equiv0$. Then $\rank M=\min(2K,\gen(g,m,1,K))$.
+\end{theorem}
+
+\begin{proof}
+If $m=1$, then $P_0=r_0+s_0$, so $\rank M=K=\gen=\min(2K,K)$.
+
+Let $m\ge2$. By \eqref{eq:gen} with $J=1$,
+\[
+  \gen(g,m,1,K)=m(1+K)+(g-1)\frac{m(m-1)}2+g\Bigl\lfloor\frac m2\Bigr\rfloor-\Bigl\lfloor\frac{m+1}2\Bigr\rfloor.
+\]
+We claim $\gen>2K$. By \eqref{eq:Duniv} and $\sum_{k<m}N_k=mK+gm(m-1)$ at $J=1$,
+\begin{align*}
+  \gen&=mK+gm(m-1)-(g+1)\Bigl(\frac{m(m-1)}2-\Bigl\lfloor\frac m2\Bigr\rfloor\Bigr)\\
+      &=mK+\frac{g-1}{2}\,m(m-1)+(g+1)\Bigl\lfloor\frac m2\Bigr\rfloor.
+\end{align*}
+For $m=2$ this gives $\gen=2K+(g-1)+(g+1)=2K+2g>2K$. For $m=3$, $\gen=3K+3(g-1)+(g+1)=3K+4g-2\ge2K+2g$. For $m\ge4$, $mK\ge4K\ge2K+2$, $\frac{g-1}{2}m(m-1)\ge6(g-1)$ and $(g+1)\lfloor m/2\rfloor\ge2(g+1)$, so $\gen\ge2K+2+6g-6+2g+2=2K+8g-2\ge2K+2g$. In all cases with $m\ge2$, $\capc=2K<\gen$, so $\min(2K,\gen)=2K$.
+
+If $(r_0,s_0)\in\ker M$, then $P_0=r_0+s_0=0$, so $r_0=-s_0$, and
+\[
+  P_1=fDr_0+fDs_0+cf's_0=cf's_0=0.
+\]
+Since $p$ is odd, $c\not\equiv0$, and $f'\not\equiv0$ in the integral domain $\Fp[x]$, so $s_0=r_0=0$. Thus $\ker M=\{0\}$ and $\rank M=2K$. No hypothesis $K<p$ or squarefreeness is used.
+\end{proof}
+
+\subsection{The refined conjecture}
+
+\begin{conjecture}[Refined Conjecture 1: Zariski-generic, Pad\'e-corrected exact equality]\label{conj:refined}
+For every odd prime $p$ with $p\nmid d=2g+1$, every $g\ge1$, every $1\le J<m<p$, and all sufficiently large $K$, there is a nonempty Zariski-open subset $U_{g,m,J,K}\subset\mathcal M_d\setminus\ZPad$ on which
+\[
+  \rank_{\Fp}M(f)=\min\bigl(2JK,\ \gen(g,m,J,K)\bigr).
+\]
+More sharply, for sufficiently large $K$, on each local-flatness stratum $\{f:\ord_{x_0}(f-f(x_0))=r\}$ and on $\ZPad$, $\rank M(f)=\min\bigl(2JK,\ \gen-\Delta_{\mathrm{loc}}(f)\bigr)$ generically on the stratum, where $\Delta_{\mathrm{loc}}$ counts the independent local relations from Theorem~\ref{thm:T1p}.
+\end{conjecture}
+
+Since $\rank M\le\min(2JK,\gen)$ holds everywhere in the scope of Proposition~\ref{prop:P2}, Zariski-generic equality over $\overline{\Fp}$ is equivalent to the existence of at least one monic squarefree $f$ with $\rank M(f)=\min(2JK,\gen)$, for each $(p,g,m,J,K)$.
+
+\subsection{The algebraic obstruction for \texorpdfstring{$J\ge2$}{J >= 2}, \texorpdfstring{$m\ge3$}{m >= 3}}
+In Stepanov's point-counting argument, nonvanishing guarantees that a nonzero tuple $(r_j,s_j)$ produces a nonzero polynomial $A$ when $K<p$; it does not prevent $P_k\equiv0$ for all $k<m$. Since
+\begin{gather*}
+  P_k(x)=f(x)^k\sum_{j<J}x^j\Bigl(D^kr_j(x)+f(x)^{-c}D^k\bigl(s_j(x)f(x)^c\bigr)\Bigr),\\
+  c\equiv-\tfrac12\pmod p,
+\end{gather*}
+$\ker M$ is the space of tuples $(r_j,s_j)$ for which the bivariate function
+\begin{equation}\label{eq:Fxy}
+  F(x,y)=\sum_{j<J}\Bigl(r_j(x)+s_j(x)\Bigl(\frac{f(x)}{f(y)}\Bigr)^{-1/2}\Bigr)y^j
+\end{equation}
+satisfies $(\partial_x^kF)(x,x)\equiv0$ identically in $x$ for $0\le k<m$. The factor $f(y)^{1/2}$ is essential: it couples $r_j$ and $s_j$ on the diagonal $y=x$, whereas without it the two sides would decouple. This is a functional diagonal-Wronskian system, not a single-point Hermite--Pad\'e condition.
+
+Naive specializations do not help. The monomial $f_0=x^d+1$ has $r(0)=d$ and lies deep in the local-flatness locus of Theorem~\ref{thm:T1}. A non-squarefree degeneration collides branch points and invalidates the Chinese remainder lift in Proposition~\ref{prop:P2}.
+
+Proving Conjecture~\ref{conj:refined} for $J\ge2$, $m\ge3$ is therefore equivalent to proving generic full rank of the system \eqref{eq:Fxy} modulo the universal Weierstrass relations. If a single $\min(2JK,\gen)$-minor is nonzero over $\mathbb Q(a_0,\dots,a_{d-1})$, then equality holds Zariski-generically for all sufficiently large primes $p$; equality at every individual prime $p>m$ would also require ruling out degeneracies of the reduction modulo $p$. Theorem~\ref{thm:T1p} identifies the locus $\ZPad$ where extra $K$-independent relations occur, but the generic full-rank statement remains open.
+
+\section{Multi-prime verification with protocol fixed in advance}\label{sec:verif}
+
+\subsection{Protocol}
+The protocol \texttt{PREREG.md}, with SHA-256
+\begin{center}
+\texttt{a988769025d636e0e742bd2566c26b32}\\
+\texttt{e2d93375251c8c1f03e5e18cba0f8d6f},
+\end{center}
+\noindent was fixed at \texttt{2026-12-23T17:54:15-06:00} (CST), before execution. Ranks were computed exactly with \texttt{python-flint} \cite{pythonflint,FLINT} under \texttt{ulimit -v 3000000}; the run took $669.25$ seconds. The run comprises $1{,}067$ cells over $8$ primes: $p=157$ (reproduction), the untouched blind primes $163,173,191$, and the small-prime boundary primes $13,19,29,41$ (not blind). Throughout, $\min(\capc-\gen)=4$.\\ Curve families: \texttt{mu\_x\^{}d+1} is $f=x^d+1$; \texttt{control\_x\^{}d+x+1} is $f=x^d+x+1$; \texttt{generic\_1} is the first monic squarefree degree-$d$ polynomial with a nonzero intermediate coefficient drawn from
+ \texttt{random.Random(1000*g+p)}. A cell is scored \texttt{PASS} if and only if $\shortfall=\max(0,m-J)\max(0,r-J)$ for the recorded $r$; \texttt{generic\_1} and control curves are scored against $\shortfall=0$.
+
+\begin{table}[htbp]\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\caption{Suite-by-suite summary of the verification run (from \texttt{results/summary.json}, cross-checked against \texttt{results/cells.json}). Suites are numbered as in the first column. Column headers: ``Sq.-free'' = squarefree cells, ``Skip.'' = skipped cells, ``Lower bd.'' = cells satisfying the lower bound, ``repr.'' = reproduction, ``bdry.'' = boundary. ``Lower bound'' means $\operatorname{shortfall}\ge\max(0,m-J)\max(0,r-J)$ as recorded by the predictor specified in the protocol; ``exact'' means $\operatorname{shortfall}=\max(0,m-J)\max(0,r-J)$.}\label{tab:suites}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}rrrrrr@{}}\toprule
+Suite & Primes & Cells & Sq.-free & Skip. & Lower bd. & Exact & Misses\\\midrule
+1: genus 2--7 grid & $157$ (repr.) & 162 & 162 & 0 & 162/162 & 162/162 & 0\\
+2: genus 3 \& 4 deep ladders & $157$ (repr.) & 108 & 108 & 0 & 108/108 & 108/108 & 0\\
+3A: genus 2--7 blind grid & $163, 173, 191$ (blind) & 486 & 486 & 0 & 486/486 & 483/486 & 3\\
+3B: genus 4, $m=9$ ladder & $163, 173, 191$ (blind) & 54 & 54 & 0 & 54/54 & 54/54 & 0\\
+4: proof-predicted families & $163, 173, 191$ (blind) & 105 & 105 & 0 & 105/105 & 105/105 & 0\\
+5A: even $m=4,6$ & $163$ (blind) & 24 & 24 & 0 & 24/24 & 24/24 & 0\\
+5B: small-prime boundary & $13, 19, 29, 41$ (bdry.) & 128 & 124 & 4 & 124/124 & 120/124 & 4\\
+\midrule
+\textbf{Total} & 8 primes & 1{,}067 & 1{,}063 & 4 & \textbf{1{,}063/1{,}063} & 1{,}056/1{,}063 & 7\\
+\bottomrule\end{tabular}\end{table}
+
+The proved lower bound held in $1{,}063/1{,}063$ squarefree cells, with no violations. Four cells were skipped as non-squarefree ($p=13$, $g=6$, $x^{13}+1$). The $p=157$ reproduction matched exactly in $270/270$ cells. Table~\ref{tab:suites} gives the suite-by-suite summary; Table~\ref{tab:3a} breaks Suite 3A down by blind prime and curve family.
+
+\begin{table}[htbp]\centering\small
+\caption{Suite 3A (blind primes): exact matches by prime and curve family.}\label{tab:3a}
+\begin{tabular}{lrrrr}\toprule
+$p$ & \texttt{mu\_x\textasciicircum d+1} & \texttt{generic\_1} & \texttt{control\_x\textasciicircum d+x+1} & Total\\\midrule
+163 & 54/54 & 54/54 & 54/54 & 162/162\\
+173 & 54/54 & 52/54 & 53/54 & 159/162\\
+191 & 54/54 & 54/54 & 54/54 & 162/162\\
+\midrule
+All three & 162/162 & 160/162 & 161/162 & 483/486\\
+\bottomrule\end{tabular}\end{table}
+
+Tables~\ref{tab:ladder} and~\ref{tab:perrung} give the genus 4, $m=9$ shortfall ladder and its per-rung profile. Table~\ref{tab:suite4} gives the Suite 4 proof-predicted families.
+
+\begin{table}[htbp]\centering\small
+\caption{Genus 4, $d=9$, $m=9$: observed shortfall for $J=5,\dots,10$ on $f=x^9+1$ (\texttt{mu\_x\textasciicircum d+1}), and on the \texttt{generic\_1} and \texttt{control\_x\textasciicircum d+x+1} curves. Every entry equals the prediction fixed in advance. The columns $J=9,10$ have $J\ge m$ and so lie outside the standing hypothesis $J<m$; there $\max(0,m-J)=0$, so the local contribution is trivially zero.}\label{tab:ladder}
+\begin{tabular}{llcccccc}\toprule
+$p$ & Curve & $J=5$ & $J=6$ & $J=7$ & $J=8$ & $J=9$ & $J=10$\\\midrule
+157 & $x^9+1$ & 16 & 9 & 4 & 1 & 0 & 0\\
+157 & \texttt{generic\_1} & 0 & 0 & 0 & 0 & 0 & 0\\
+157 & $x^9+x+1$ & 0 & 0 & 0 & 0 & 0 & 0\\
+\addlinespace
+163 & $x^9+1$ & 16 & 9 & 4 & 1 & 0 & 0\\
+163 & \texttt{generic\_1} & 0 & 0 & 0 & 0 & 0 & 0\\
+163 & $x^9+x+1$ & 0 & 0 & 0 & 0 & 0 & 0\\
+\addlinespace
+173 & $x^9+1$ & 16 & 9 & 4 & 1 & 0 & 0\\
+173 & \texttt{generic\_1} & 0 & 0 & 0 & 0 & 0 & 0\\
+173 & $x^9+x+1$ & 0 & 0 & 0 & 0 & 0 & 0\\
+\addlinespace
+191 & $x^9+1$ & 16 & 9 & 4 & 1 & 0 & 0\\
+191 & \texttt{generic\_1} & 0 & 0 & 0 & 0 & 0 & 0\\
+191 & $x^9+x+1$ & 0 & 0 & 0 & 0 & 0 & 0\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Per-rung extra shortfall on $f=x^9+1$, genus 4, $m=9$, computed from \texttt{prefix\_ranks} in \texttt{results/cells.json} by comparing the rank gained on each rung with the \texttt{generic\_1} curve of the same $(p,J,K)$. Identical at $p=157,163,173,191$.}\label{tab:perrung}
+\begin{tabular}{lccccccccc c}\toprule
+$J$ & $k=0$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ & $k=5$ & $k=6$ & $k=7$ & $k=8$ & Sum\\\midrule
+5 & 0 & 0 & 0 & 0 & 0 & 4 & 4 & 4 & 4 & 16\\
+6 & 0 & 0 & 0 & 0 & 0 & 0 & 3 & 3 & 3 & 9\\
+7 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 2 & 2 & 4\\
+8 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1\\
+9 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+10 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[htbp]\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Suite 4 (blind primes $163,173,191$): proof-predicted families, genus 4, $m=9$, $J=5,\dots,9$. The observed shortfall ladders are identical at all three primes and equal $\max(0,9-J)\max(0,r-J)$.}\label{tab:suite4}
+\begin{tabular}{lclccc}\toprule
+Curve & $r$ & Predicted $J=5,\dots,9$ & $p=163$ & $p=173$ & $p=191$\\\midrule
+$x^9+x^4+1$ & 4 & $[0, 0, 0, 0, 0]$ & $[0, 0, 0, 0, 0]$ & $[0, 0, 0, 0, 0]$ & $[0, 0, 0, 0, 0]$\\
+$x^9+x^5+1$ & 5 & $[0, 0, 0, 0, 0]$ & $[0, 0, 0, 0, 0]$ & $[0, 0, 0, 0, 0]$ & $[0, 0, 0, 0, 0]$\\
+$x^9+x^6+1$ & 6 & $[4, 0, 0, 0, 0]$ & $[4, 0, 0, 0, 0]$ & $[4, 0, 0, 0, 0]$ & $[4, 0, 0, 0, 0]$\\
+$x^9+x^7+1$ & 7 & $[8, 3, 0, 0, 0]$ & $[8, 3, 0, 0, 0]$ & $[8, 3, 0, 0, 0]$ & $[8, 3, 0, 0, 0]$\\
+$x^9+x^8+1$ & 8 & $[12, 6, 2, 0, 0]$ & $[12, 6, 2, 0, 0]$ & $[12, 6, 2, 0, 0]$ & $[12, 6, 2, 0, 0]$\\
+$(x-5)^9+1$ & 9 & $[16, 9, 4, 1, 0]$ & $[16, 9, 4, 1, 0]$ & $[16, 9, 4, 1, 0]$ & $[16, 9, 4, 1, 0]$\\
+$x^9+7$ & 9 & $[16, 9, 4, 1, 0]$ & $[16, 9, 4, 1, 0]$ & $[16, 9, 4, 1, 0]$ & $[16, 9, 4, 1, 0]$\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{All misses}\label{sec:misses}
+Table~\ref{tab:misses} lists every cell that was not scored \texttt{PASS}.
+
+\begin{table}[htbp]\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Complete audit of all non-\texttt{PASS} cells (7 misses and 4 skips) among the 1{,}067 cells.}\label{tab:misses}
+\begin{tabular}{@{}rrrrrrlrrr>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}\toprule
+Cell & $p$ & $g$ & $m$ & $J$ & $K$ & Curve & \texttt{cap} & \texttt{gen} & \texttt{rank} & Status\\\midrule
+433 & 173 & 2 & 3 & 2 & 18 & \texttt{generic\_1} & 72 & 63 & 62 & miss; sf $=1$\\
+559 & 173 & 6 & 7 & 4 & 151 & \texttt{generic\_1} & 1{,}208 & 1{,}204 & 1{,}203 & miss; sf $=1$\\
+587 & 173 & 7 & 7 & 4 & 175 & \texttt{control\_x\textasciicircum d+x+1} & 1{,}400 & 1{,}396 & 1{,}395 & miss; sf $=1$\\
+963 & 13 & 6 & 3 & 2 & 29 & \texttt{mu\_x\textasciicircum d+1} & 116 & 112 & -- & skipped (not squarefree)\\
+964 & 13 & 6 & 3 & 2 & 29 & \texttt{control\_x\textasciicircum d+x+1} & 116 & 112 & 100 & miss; sf $=12$\\
+965 & 13 & 6 & 3 & 3 & 24 & \texttt{mu\_x\textasciicircum d+1} & 144 & 100 & -- & skipped (not squarefree)\\
+966 & 13 & 6 & 3 & 3 & 24 & \texttt{control\_x\textasciicircum d+x+1} & 144 & 100 & 98 & miss; sf $=2$\\
+967 & 13 & 6 & 5 & 3 & 78 & \texttt{mu\_x\textasciicircum d+1} & 468 & 464 & -- & skipped (not squarefree)\\
+968 & 13 & 6 & 5 & 3 & 78 & \texttt{control\_x\textasciicircum d+x+1} & 468 & 464 & 416 & miss; sf $=48$\\
+969 & 13 & 6 & 5 & 4 & 46 & \texttt{mu\_x\textasciicircum d+1} & 368 & 309 & -- & skipped (not squarefree)\\
+970 & 13 & 6 & 5 & 4 & 46 & \texttt{control\_x\textasciicircum d+x+1} & 368 & 309 & 295 & miss; sf $=14$\\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Cell 433} ($p=173$, $g=2$, $m=3$, $J=2$, $K=18$, \texttt{generic\_1}, shortfall $1$). This is a Theorem~\ref{thm:T1} hit, not a sporadic one. The curve is $f=x^5+121x^4+126x^3+109x^2+56x+172$, and $\gcd(f',f'')=x+42$, so $x_0=131$ satisfies $f'(131)=f''(131)=0$ and $r(131)=3$ (we recomputed this exactly: $f(131)=114$ and $\ord_{131}(f-114)=3$). Theorem~\ref{thm:T1} predicts $\max(0,3-2)\max(0,3-2)=1$. It was logged with predicted shortfall $0$ because the recorded $r$ was not scanned over all non-branch points. Among the nine cells on this curve in the data (cells $433,436,439,442,445,448,451,454,457$), only $J=2$, $m=3$ has shortfall $1$, in agreement with $\max(0,m-J)\max(0,3-J)$.
+
+\paragraph{Cells 559 and 587} ($p=173$, $m=7$, $J=4$; $g=6$, $K=151$, \texttt{generic\_1}; and $g=7$, $K=175$, \texttt{control}). Both have $\gcd(f',f'')=1$, so $r\le2$ everywhere, and both have shortfall $1$. Both lie on the local Pad\'e-flatness locus of Theorem~\ref{thm:T1p} with $\alpha=m-1-J=2$: the $4\times3$ Toeplitz matrix $H_{7,4}(x_0)$ drops rank at $x_0=165$ (factor $x+8$) for Cell 559 and at $x_0=138$ (factor $x+35$) for Cell 587. We recomputed both exactly from the stored coefficients: the greatest common divisor of the maximal minors of $H_{7,4}(x)$, with the part dividing $f$ removed, is $x+8$ and $x+35$ respectively. The follow-up analysis reports that the deficit persists for all $K\in[K_0,K_0+8]$, with $K_0=147$ and $K_0=171$, so it is a $K$-independent row relation and not a finite-$K$ accident. Cell 587 also has $K=175>p$.
+
+\paragraph{Cells 964, 966, 968, 970} ($p=13\mid d=13$, $g=6$, \texttt{control\_x\^{}d+x+1}). The shortfalls are $12,2,48,14$. Here $f'(x)=1$, so the degrees of the $h_i$ collapse. The four companion \texttt{mu} cells $963,965,967,969$ were skipped because $x^{13}+1$ is not squarefree in characteristic $13$.
+
+Table~\ref{tab:5b} breaks down Suite 5B by prime.
+
+\begin{table}[htbp]\centering\small
+\caption{Suite 5B, small-prime boundary, by prime.}\label{tab:5b}
+\begin{tabular}{lrrrrr}\toprule
+$p$ & Squarefree & Lower bound & Exact & $K<p$ exact & $K\ge p$ exact\\\midrule
+13 & 28/32 & 28/28 & 24/28 & 0/0 & 24/28\\
+19 & 32/32 & 32/32 & 32/32 & 4/4 & 28/28\\
+29 & 32/32 & 32/32 & 32/32 & 14/14 & 18/18\\
+41 & 32/32 & 32/32 & 32/32 & 18/18 & 14/14\\
+\bottomrule\end{tabular}\end{table}
+
+In summary, bad characteristic $p\mid d$ is \emph{the only structural breakdown observed in Suite 5B for $m<p$}. This does not claim it is the only possible small-prime breakdown: when $K\ge p$, $D^k(x^p)=0$ can create extra column dependencies. In Suite 5B, $p\in\{19,29,41\}$ matched exactly in all $K\ge p$ cells, while one $p=173$ miss (Cell 587) had $K=175>p$.
+
+\subsection{Follow-up analysis: genus-2 completeness check}
+The following is a follow-up analysis, carried out after the blind-prime run and separate from the $1{,}067$-cell verification. Over $p\in\{19,23,29,31,41\}$, $400$ random monic squarefree genus-$2$ curves per prime ($2{,}000$ curves) were tested at $m=3$, $J=2$ ($\alpha=0$); $62/62$ misses had $\deg\gcd(f',f'')\ge1$, and $0/1{,}938$ curves with $r\le2$ missed. At $m=5$, $J=3$ ($\alpha=1$), $300$ curves per prime ($1{,}500$ curves) gave exact equality between the shortfall and $\deg G$, where $G$ is the greatest common divisor of the $2\times2$ minors of $H_{5,3}(x)$ with the part dividing $f$ removed, on $1{,}500/1{,}500$ curves. In total the Pad\'e-flatness degree matched the shortfall on $3{,}500/3{,}500$ curves. On $1{,}200$ further curves, $0/1{,}200$ differed between the square threshold $K=26$ and $K=28$. These are exact finite-field computations on random samples, not a proof of the codimension.
+
+\section{Scope and open problems}\label{sec:scope}
+\begin{enumerate}
+\item Proposition~\ref{prop:P2} is proved by hand in Sections~\ref{sec:G1} and~\ref{sec:G2}.
+\item Prove Conjecture~\ref{conj:refined} for $J\ge2$, $m\ge3$, for instance by exhibiting a nonzero minor of the diagonal-Wronskian system over $\mathbb Q(a_0,\dots,a_{d-1})$. The case $J=1$ is proved (Theorem~\ref{thm:J1}).
+\item Determine the exact codimension of $\ZPad$ beyond the heuristic count $2J-m$.
+\item Map the regimes $K\ge p$ and $p\mid d$.
+\end{enumerate}
+
+\appendix
+\section{Reproducibility and checksums}\label{app:repro}
+
+Environment: Python $3.13.5$, \texttt{numpy} $2.5.5$, \texttt{python-flint} $0.9.0$ \cite{pythonflint,FLINT} (exact \texttt{nmod\_mat.rank()} and \texttt{nmod\_poly.gcd()}); runtime $669.25$\,s for all $1{,}067$ cells under \texttt{ulimit -v 3000000}.
+
+Reproduction commands, as given in \texttt{README.md}, run from the supplementary reproducibility archive:
+{\footnotesize
+\begin{verbatim}
+cd stepanov-genus2-7-bundle
+sha256sum -c FROZEN-PREREG.sha256
+ulimit -v 3000000
+python3 -B verify_bundle.py
+sha256sum -c SHA256SUMS
+\end{verbatim}
+}
+
+\texttt{FROZEN-PREREG.sha256} (fixed at \texttt{2026-12-23T17:54:15-06:00} CST):
+\begin{center}\scriptsize
+\begin{tabular}{ll}\toprule
+SHA-256 & File\\\midrule
+\begin{tabular}[t]{@{}l@{}}\texttt{a988769025d636e0e742bd2566c26b32}\\\texttt{e2d93375251c8c1f03e5e18cba0f8d6f}\end{tabular} & \texttt{PREREG.md}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{b705b8cfca0305f29b4b20a509637df5}\\\texttt{b494f5e1abe1ac9a58720f37541b1fa4}\end{tabular} & \texttt{stepanov.FROZEN-COPY.py}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{SHA256SUMS} (11 entries):
+\begin{center}\scriptsize\renewcommand{\arraystretch}{0.8}
+\begin{tabular}{ll}\toprule
+SHA-256 & File\\\midrule
+\begin{tabular}[t]{@{}l@{}}\texttt{a988769025d636e0e742bd2566c26b32}\\\texttt{e2d93375251c8c1f03e5e18cba0f8d6f}\end{tabular} & \texttt{PREREG.md}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{677e36bd5d3034f61dca870d2dc475b8}\\\texttt{3a356300322127e60aaaa8bb64bf4f33}\end{tabular} & \texttt{FROZEN-PREREG.sha256}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{b705b8cfca0305f29b4b20a509637df5}\\\texttt{b494f5e1abe1ac9a58720f37541b1fa4}\end{tabular} & \texttt{stepanov.FROZEN-COPY.py}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{5140a1adcf28ae772a817a1f783c0a6e}\\\texttt{d86401b6ab36a91509cba36da621b2b2}\end{tabular} & \texttt{verify\_bundle.py}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{53c361696ec879f4b30a81baea1d2f1b}\\\texttt{2c8d369214398c6ae38e01a41e24197b}\end{tabular} & \texttt{PROVENANCE.md}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{95251c7cc896c4b5010b7fdc0e6c94ba}\\\texttt{203010a6c8701260913602a57ec938f6}\end{tabular} & \texttt{PROOF-AND-LITERATURE.md}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{889f8e05928c73e6c0fb60cb206cc5e5}\\\texttt{0b999efece31a0a65becdef6ca547241}\end{tabular} & \texttt{REPORT.md}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{59e78ce54165669e16dacc233e9413f5}\\\texttt{0a346788a6a51c33d662a256e06d13c9}\end{tabular} & \texttt{README.md}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{bbb34afea8f9a5ab875e3b5e86120d60}\\\texttt{a5c7e01031b59006316a36279e050655}\end{tabular} & \texttt{results/cells.json}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{bfd3fc9072dbbfcc7d6596f551072b45}\\\texttt{ae88fdfcac5f2475bd08da29734acad4}\end{tabular} & \texttt{results/cells.csv}\\
+\begin{tabular}[t]{@{}l@{}}\texttt{4220438e4a0387bea4ad689761cfc89b}\\\texttt{b8b3169c303282ae21e244e84a03cab4}\end{tabular} & \texttt{results/summary.json}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Provenance: as stated in Section~\ref{sec:prov}, the raw files from the December 17, 2026 run are no longer available, and no missing file was replaced by unverified data. The tables in Section~\ref{sec:verif} were generated by script directly from the files \texttt{results/cells.json} and \texttt{results/summary.json}. The files \texttt{OUTLINE.md}, \texttt{CONJECTURE1-ANALYSIS.md} and this manuscript are not listed in \texttt{SHA256SUMS}.
+
+Data availability: the supplementary reproducibility archive, containing the directory \texttt{stepanov-genus2-7-bundle} with the protocol, code, results and checksum files listed above, is available at \url{https://github.com/RaccoonStampede/stepanov-hyperelliptic-exact-rank}.
+
+\begin{thebibliography}{9}
+\bibitem{Stepanov1969} S.~A.~Stepanov, \emph{On the number of points of a hyperelliptic curve over a finite prime field}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{33} (1969), no.~5, 1171--1181; English transl., Math. USSR-Izv. \textbf{3} (1969), no.~5, 1103--1114.
+\bibitem{Stepanov1970} S.~A.~Stepanov, \emph{Elementary method in the theory of congruences for a prime modulus}, Acta Arith. \textbf{17} (1970), no.~3, 231--247.
+\bibitem{Bombieri1973} E.~Bombieri, \emph{Counting points on curves over finite fields (d'apr\`es S.~A.~Stepanov)}, S\'eminaire Bourbaki, vol.~1972/73, expos\'es 418--435, Exp. No.~430, Lecture Notes in Math., vol.~383, Springer, Berlin, 1974, pp.~234--241.
+\bibitem{Schmidt1976} W.~M.~Schmidt, \emph{Equations over Finite Fields: An Elementary Approach}, Lecture Notes in Math., vol.~536, Springer, Berlin, 1976.
+\bibitem{FLINT} The FLINT team, \emph{FLINT: Fast Library for Number Theory}, 2026, version 3.5.0, \url{https://flintlib.org}.
+\bibitem{pythonflint} F.~Johansson, \emph{python-flint: Python bindings for FLINT and Arb}, version 0.9.0, \url{https://github.com/flintlib/python-flint}.
+\end{thebibliography}
+
+\end{document}
