@@ -10,10 +10,10 @@ Stepanov's elementary method (1969, 1970), later streamlined by Bombieri (1973) 
 
 Main results proved in the paper:
 
-- **Universal Weierstrass redundancies.** The $2g+2$ Weierstrass points impose $D_{\mathrm{univ}}(g,m) = (2g+2)\sum_{k<m}\lfloor k/2\rfloor$ independent row relations, giving the bound $\operatorname{rank} M \le \operatorname{gen}(g,m,J,K)$, a Weierstrass-corrected generic baseline.
-- **Local vanishing-order theorem.** A non-branch point $x_0$ with $r = \operatorname{ord}_{x_0}(f - f(x_0))$ forces $\max(0, m-J)\max(0, r-J)$ further independent row relations. This produces the shortfall ladder $16, 9, 4, 1, 0$ for $y^2 = x^9 + a$ with $m = 9$, $J = 5, \dots, 9$.
+- **Universal Weierstrass redundancies.** The $2g+2$ Weierstrass points impose $D_{\mathrm{univ}}(g,m) = (2g+2)\sum_{k<m}\lfloor k/2\rfloor$ independent row relations, giving the bound $\mathrm{rank} M \le \mathrm{gen}(g,m,J,K)$, a Weierstrass-corrected generic baseline.
+- **Local vanishing-order theorem.** A non-branch point $x_0$ with $r = \mathrm{ord}_{x_0}(f - f(x_0))$ forces $\max(0, m-J)\max(0, r-J)$ further independent row relations. This produces the shortfall ladder $16, 9, 4, 1, 0$ for $y^2 = x^9 + a$ with $m = 9$, $J = 5, \dots, 9$.
 - **Local Padé-flatness theorem.** A generalization giving a $K$-independent extra relation whenever $(f(x_0+u)/f(x_0))^{(p-1)/2}$ admits an $(\alpha, \alpha)$ Padé approximant with $\alpha = m - 1 - J$. It explains all three misses at the blind prime $p = 173$ and refutes the universal pointwise form of the exact-rank conjecture for $2J - m = 1$, $m \ge 5$.
-- **Exact equality for $J = 1$.** $\operatorname{rank} M = \min(2JK, \operatorname{gen})$ is proved unconditionally for $J = 1$. For $J \ge 2$ the paper formulates a Zariski-generic conjecture and identifies the obstruction as a functional diagonal-Wronskian problem.
+- **Exact equality for $J = 1$.** $\mathrm{rank} M = \min(2JK, \mathrm{gen})$ is proved unconditionally for $J = 1$. For $J \ge 2$ the paper formulates a Zariski-generic conjecture and identifies the obstruction as a functional diagonal-Wronskian problem.
 
 **Verification with protocol fixed in advance.** An exact finite-field computation over $1{,}067$ cells and $8$ primes, including the previously untouched blind primes $163$, $173$ and $191$, confirms the proved lower bound in $1{,}063/1{,}063$ squarefree cells. The protocol (`PREREG.md`) and the matrix builder (`stepanov.FROZEN-COPY.py`) were fixed and hashed before the run.
 
