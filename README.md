@@ -1,3 +1,8 @@
+## Program Overview
+
+- **Paper 1** (this repository, manuscript `FFA-26-910`): the large-column regime $K \ge K_{\min}$.
+- **Paper 2** ([stepanov-hyperelliptic-small-k](https://github.com/RaccoonStampede/stepanov-hyperelliptic-small-k)): the small-$K$ regime $1 \le J \le m$, $K < K_{\min}$.
+
 # Exact Rank of Stepanov's Auxiliary-Polynomial Matrix for Hyperelliptic Curves
 
 **Exact rank questions for Stepanov's auxiliary-polynomial matrix for hyperelliptic curves: universal Weierstrass redundancies, local-flatness shortfall ladders, and a multi-prime verification, with protocol fixed in advance, in genus 2–7**
